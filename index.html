@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Student Life - Md. Sakhawat Hossain</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #0d4b57, #05161b 82%);
+      color: #ffffff;
+    }
+    table.main-layout {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      border-collapse: separate;
+      border-spacing: 12px;
+      background-color: rgba(7, 30, 36, 0.94);
+      border: 2px solid #00e5e8;
+      border-radius: 18px;
+      box-shadow: 0 0 34px rgba(0, 229, 232, 0.26), inset 0 0 20px rgba(0, 242, 254, 0.06);
+    }
+    th, td {
+      border: 1px solid #177e90;
+      border-radius: 12px;
+      padding: 14px;
+      vertical-align: top;
+      background-color: #0b3038;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .topbar {
+      background: linear-gradient(90deg, #061e24, #0e4a57, #061e24);
+      padding: 8px 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    .nav-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .nav-table td {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .nav-table td.brand {
+      text-align: left;
+      font-size: 17px;
+      font-weight: bold;
+      color: #00f2fe;
+      letter-spacing: 0.3px;
+    }
+    .nav-table a {
+      color: #e0f7fa;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .nav-table a:hover {
+      color: #00f2fe;
+      background-color: rgba(0, 242, 254, 0.1);
+    }
+    .sidebar {
+      width: 25%;
+      background: linear-gradient(180deg, #0d404a 0%, #061f25 100%);
+    }
+    .profile-pic {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 3px solid #00f2fe;
+      box-shadow: 0 0 18px rgba(0, 242, 254, 0.55);
+      object-fit: cover;
+    }
+    .hero-banner {
+      background: linear-gradient(105deg, #083842 0%, #145c8a 58%, #1c80ad 100%);
+      border: 1px solid #00e5e8;
+      box-shadow: inset 0 0 24px rgba(0, 242, 254, 0.12);
+    }
+    .sub-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    .sub-table td, .sub-table th {
+      border: 1px solid #206b7a;
+      padding: 8px 10px;
+      background-color: #10404a;
+      font-size: 13px;
+      text-align: left;
+      border-radius: 0;
+    }
+    .sub-table th {
+      color: #81ecec;
+      width: 36%;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #55efc4;
+      letter-spacing: 0.2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      background: linear-gradient(90deg, #00b894, #00cec9);
+      color: #04191e;
+      border-radius: 20px;
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0, 206, 201, 0.25);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .badge:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .clock-box {
+      margin-top: 8px;
+      padding: 7px 12px;
+      background-color: rgba(3, 18, 22, 0.82);
+      border: 1px solid #00f2fe;
+      border-radius: 8px;
+      display: inline-block;
+      text-align: right;
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.18);
+    }
+    #live-date {
+      font-size: 11px;
+      color: #b2ebf2;
+      display: block;
+    }
+    #live-clock {
+      font-size: 17px;
+      font-weight: bold;
+      color: #ffeaa7;
+      letter-spacing: 1px;
+    }
+    .edu-grid td {
+      text-align: center;
+      font-weight: bold;
+      background-color: #134d59;
+      color: #e0f7fa;
+      padding: 10px 8px;
+    }
+    .routine-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+      border-radius: 6px;
+    }
+    .routine-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      text-align: center;
+    }
+    .routine-table th, .routine-table td {
+      border: 1px solid #1f6775;
+      padding: 5px 4px;
+      border-radius: 0;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .routine-table th {
+      background-color: #082930;
+      color: #00f2fe;
+      font-weight: bold;
+    }
+    .routine-table td {
+      background-color: #103e48;
+      color: #e0f7fa;
+    }
+    .routine-table td.day-col {
+      background-color: #0c353e;
+      color: #81ecec;
+      font-weight: bold;
+    }
+    .routine-table td.special-col {
+      background-color: #092d35;
+      color: #ffeaa7;
+      font-weight: bold;
+    }
+    .routine-table td.gk-col {
+      color: #ff7675;
+      font-weight: bold;
+    }
+    .song-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .song-btn {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: #0c353e;
+      border: 1px solid #00cec9;
+      border-radius: 6px;
+      color: #74b9ff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .song-btn:hover {
+      background-color: #00cec9;
+      color: #04191e;
+    }
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gallery-img {
+      width: calc(50% - 3px);
+      height: 64px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #00cec9;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .gallery-img:hover {
+      transform: scale(1.02);
+      border-color: #ffeaa7;
+    }
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 5px 7px;
+      background-color: rgba(8, 36, 43, 0.72);
+      border: 1px solid rgba(0, 229, 232, 0.18);
+      border-radius: 7px;
+      font-size: 12px;
+    }
+    .social-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-gmail {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+    }
+    .icon-fb {
+      background-color: #1877f2;
+    }
+    .icon-ig {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    .icon-tt {
+      background-color: #05080a;
+      border: 1px solid #25f4ee;
+    }
+    .social-text {
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .social-label {
+      display: block;
+      font-size: 10px;
+      color: #81ecec;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .footer-bar {
+      text-align: center;
+      background: linear-gradient(90deg, #05191e, #092c34, #05191e);
+      font-size: 13px;
+      color: #81ecec;
+      padding: 10px;
+    }
+    a.link {
+      color: #74b9ff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a.link:hover {
+      color: #00f2fe;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <table class="main-layout">
+    <!-- Top Navigation Bar -->
+    <tr>
+      <th colspan="3" class="topbar">
+        <table class="nav-table">
+          <tr>
+            <td class="brand">🎓 My Student Life</td>
+            <td><a href="#home">Home</a></td>
+            <td><a href="#profile">Profile</a></td>
+            <td><a href="#education">Education</a></td>
+            <td><a href="#music">Music</a></td>
+            <td><a href="#gallery">Gallery</a></td>
+            <td><a href="#contact">Contact</a></td>
+          </tr>
+        </table>
+      </th>
+    </tr>
+
+    <!-- Main Body -->
+    <tr>
+      <!-- Left Sidebar -->
+      <td rowspan="3" class="sidebar">
+        <div style="text-align:center;">
+          <img src="my-photo.jpg" alt="Md. Sakhawat Hossain" class="profile-pic" />
+          <h3 style="margin:10px 0 4px 0; color:#ffffff;">Md. Sakhawat Hossain</h3>
+          <span style="font-size:12px; color:#55efc4; font-weight:bold;">★ Science Student | Batch 2028</span>
+        </div>
+
+        <hr style="border:0; border-top:1px solid #167a8c; margin:14px 0;" />
+
+        <table class="sub-table">
+          <tr>
+            <th>Institution</th>
+            <td>Rajshahi Cantonment Public School &amp; College</td>
+          </tr>
+          <tr>
+            <th>Class</th>
+            <td>HSC 1st Year</td>
+          </tr>
+          <tr>
+            <th>Batch</th>
+            <td>2028</td>
+          </tr>
+          <tr>
+            <th>Group</th>
+            <td>Science</td>
+          </tr>
+          <tr>
+            <th>Roll No</th>
+            <td>130</td>
+          </tr>
+        </table>
+
+        <blockquote style="margin:14px 0; font-style:italic; font-size:13px; color:#dfe6e9; border-left:3px solid #00f2fe; padding-left:10px;">
+          "Dream Big, Work Hard, Make it Happen."
+        </blockquote>
+
+        <div class="section-title" style="margin-top:12px;">🔗 Quick Links</div>
+        <table class="sub-table">
+          <tr><td><a href="#education" class="link">Study Materials &amp; Routine</a></td></tr>
+          <tr><td><a href="#music" class="link">Favorite Songs</a></td></tr>
+          <tr><td><a href="#gallery" class="link">Photo Gallery</a></td></tr>
+          <tr><td><a href="#contact" class="link">Contact Me</a></td></tr>
+        </table>
+      </td>
+
+      <!-- Top Right Hero Banner + Live Clock -->
+      <td colspan="2" class="hero-banner" id="home">
+        <table style="width:100%; border-collapse:collapse;">
+          <tr>
+            <td style="border:none; background:transparent; padding:4px;">
+              <h1 style="margin:0 0 6px 0; font-size:24px; color:#ffffff;">Welcome to My Personal Website</h1>
+              <p style="margin:0 0 14px 0; font-size:14px; color:#81ecec; letter-spacing:1px;">Learn &bull; Explore &bull; Grow</p>
+              <a href="#profile" class="badge">Explore More &rarr;</a>
+            </td>
+            <td style="border:none; background:transparent; padding:4px; text-align:right; width:245px;">
+              <img src="campus.jpg" alt="Rajshahi Cantonment Public School & College" width="220" height="88" style="border-radius:8px; object-fit:cover; border:1px solid #00f2fe;" />
+              <div class="clock-box">
+                <span id="live-date">Loading date...</span>
+                <span id="live-clock">00:00:00 AM</span>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Middle Row: Student Profile | Education Zone & Music Zone -->
+    <tr>
+      <td style="width:35%;" id="profile">
+        <span class="section-title">👤 Student Profile</span>
+        <a href="#contact" class="badge" style="float:right;">Connect</a>
+        <table class="sub-table" style="margin-top:12px;">
+          <tr>
+            <th>Name</th>
+            <td>Md. Sakhawat Hossain</td>
+          </tr>
+          <tr>
+            <th>Institution</th>
+            <td>Rajshahi Cantonment Public School &amp; College</td>
+          </tr>
+          <tr>
+            <th>Class</th>
+            <td>HSC 1st Year</td>
+          </tr>
+          <tr>
+            <th>Batch</th>
+            <td>2028</td>
+          </tr>
+          <tr>
+            <th>Group</th>
+            <td>Science</td>
+          </tr>
+          <tr>
+            <th>Roll No</th>
+            <td>130</td>
+          </tr>
+        </table>
+      </td>
+
+      <td style="width:40%;" id="education">
+        <span class="section-title">📚 Education Zone</span>
+        <span class="badge" style="float:right;">HSC Science</span>
+        <table class="sub-table edu-grid" style="margin-top:12px;">
+          <tr>
+            <td>📖 Study Materials</td>
+            <td>💻 Online Learning</td>
+          </tr>
+          <tr>
+            <td>📑 PDF Books</td>
+            <td>💡 Important Tips</td>
+          </tr>
+        </table>
+
+        <!-- Class Routine inside Education Zone -->
+        <div style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; font-weight:bold; color:#00f2fe;">📅 11 Kadam (Room no 806)</span>
+            <span style="font-size:11px; color:#81ecec;">FM: Alok Kumar</span>
+          </div>
+          <div class="routine-wrap">
+            <table class="routine-table">
+              <tr>
+                <th>Day</th>
+                <th>08:20-08:30</th>
+                <th>08:30-09:10</th>
+                <th>09:10-09:50</th>
+                <th>09:50-10:30</th>
+                <th>10:30-11:00</th>
+                <th>11:00-11:40</th>
+                <th>11:40-12:20</th>
+                <th>12:20-01:00</th>
+                <th>01:00-01:40</th>
+              </tr>
+              <tr>
+                <td class="day-col">Sunday</td>
+                <td rowspan="5" class="special-col">Form<br/>Class</td>
+                <td>Phy<br/>(AK)</td>
+                <td>Math<br/>(MAK)</td>
+                <td>Che<br/>(JS)</td>
+                <td rowspan="5" class="special-col">Tiffin</td>
+                <td>ICT<br/>(MI)</td>
+                <td>Zol<br/>(BN)</td>
+                <td>Ban<br/>(MNS)</td>
+                <td>Phy<br/>(Prac)</td>
+              </tr>
+              <tr>
+                <td class="day-col">Monday</td>
+                <td>Che<br/>(AH)</td>
+                <td>Phy<br/>(SN)</td>
+                <td>Math<br/>(SR)</td>
+                <td>Zol<br/>(BN)</td>
+                <td>Eng<br/>(ZI)</td>
+                <td>Math<br/>(Prac)</td>
+                <td>Che<br/>(Prac)</td>
+              </tr>
+              <tr>
+                <td class="day-col">Tuesday</td>
+                <td>Phy<br/>(AK)</td>
+                <td>Che<br/>(AH)</td>
+                <td>Eng<br/>(ZI)</td>
+                <td>Math<br/>(MAK)</td>
+                <td>Ban<br/>(MNS)</td>
+                <td>ICT<br/>(MI)</td>
+                <td>Bio<br/>(Prac)</td>
+              </tr>
+              <tr>
+                <td class="day-col">Wednesday</td>
+                <td>Math<br/>(SR)</td>
+                <td>Che<br/>(JS)</td>
+                <td>ICT<br/>(IK)</td>
+                <td>Bot<br/>(AM)</td>
+                <td>Phy<br/>(SN)</td>
+                <td>Eng<br/>(ZI)</td>
+                <td>Ban<br/>(RI)</td>
+              </tr>
+              <tr>
+                <td class="day-col">Thursday</td>
+                <td>Che<br/>(JS)</td>
+                <td>Eng<br/>(ZI)</td>
+                <td>Phy<br/>(AK)</td>
+                <td>Bot<br/>(AM)</td>
+                <td>Math<br/>(SR)</td>
+                <td>Math</td>
+                <td class="gk-col">GK/<br/>Debate</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Music Zone with 5 YouTube Links -->
+        <div id="music" style="margin-top:16px;">
+          <span class="section-title">🎵 Music Zone</span>
+          <a href="https://youtu.be/x5jfluo1_Yc?si=eCAi0XhSLGKKF9lT" target="_blank" class="badge" style="float:right;">Listen Now</a>
+          <table class="sub-table" style="margin-top:10px;">
+            <tr>
+              <td>
+                <strong>Favorite Songs</strong><br />
+                <span style="font-size:12px; color:#b2ebf2;">Click below to play my favorite tracks:</span>
+                <div class="song-links">
+                  <a href="https://youtu.be/x5jfluo1_Yc?si=eCAi0XhSLGKKF9lT" target="_blank" class="song-btn">▶ Song 1</a>
+                  <a href="https://youtu.be/HQp0DwtTP18?si=gGT2pCJ9OcIY3TBN" target="_blank" class="song-btn">▶ Song 2</a>
+                  <a href="https://youtu.be/2C_ZKkixuow?si=581NCnBFkE50Ukrp" target="_blank" class="song-btn">▶ Song 3</a>
+                  <a href="https://youtu.be/KriP3iANsr0?si=yIKNxaYL2FgpdLOm" target="_blank" class="song-btn">▶ Song 4</a>
+                  <a href="https://youtu.be/VCEJgUvw22A?si=WNGmLLDLl9A8e3uz" target="_blank" class="song-btn">▶ Song 5</a>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Bottom Row: Gallery | My Aim | Contact Me -->
+    <tr>
+      <td colspan="2">
+        <table class="sub-table">
+          <tr>
+            <th style="width:28%;" id="gallery">🖼️ My Gallery</th>
+            <th style="width:38%;">🎯 My Aim</th>
+            <th style="width:34%;" id="contact">📩 Contact Me</th>
+          </tr>
+          <tr>
+            <td>
+              <div class="gallery-grid">
+                <img src="gallery1.jpg" alt="Gallery Photo 1" class="gallery-img" />
+                <img src="gallery2.jpg" alt="Gallery Photo 2" class="gallery-img" />
+                <!-- পরবর্তীতে নতুন খেলার ছবি বা যেকোনো ছবি যোগ করতে নিচের লাইনটি কপি করে পেস্ট করুন -->
+                <!-- <img src="sports1.jpg" alt="Sports Photo 1" class="gallery-img" /> -->
+              </div>
+            </td>
+            <td>
+              <p style="margin:0; font-size:12px; line-height:1.55; color:#e0f7fa;">
+                My dream is to grow up and become an ideal, honest, and compassionate person. Beyond personal success, I want my actions and character to benefit others. Making my parents proud and contributing positively to society are my main goals.
+              </p>
+            </td>
+            <td>
+              <!-- Gmail -->
+              <div class="social-item">
+                <span class="social-icon icon-gmail" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+                  </svg>
+                </span>
+                <div class="social-text">
+                  <span class="social-label">Email</span>
+                  <a href="mailto:shakhawathossen1027@gmail.com" class="link">shakhawathossen1027@gmail.com</a>
+                </div>
+              </div>
+
+              <!-- Facebook -->
+              <div class="social-item">
+                <span class="social-icon icon-fb" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff">
+                    <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                  </svg>
+                </span>
+                <div class="social-text">
+                  <span class="social-label">Facebook</span>
+                  <a href="https://www.facebook.com/profile.php?id=61570411084630" target="_blank" class="link">Md. Sakhawat Hossain</a>
+                </div>
+              </div>
+
+              <!-- Instagram -->
+              <div class="social-item">
+                <span class="social-icon icon-ig" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </span>
+                <div class="social-text">
+                  <span class="social-label">Instagram</span>
+                  <a href="https://www.instagram.com/md.rasel.130?avpt=MTFvd3ZqODRmMHc5dg==" target="_blank" class="link">@md.rasel.130</a>
+                </div>
+              </div>
+
+              <!-- TikTok -->
+              <div class="social-item">
+                <span class="social-icon icon-tt" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                  </svg>
+                </span>
+                <div class="social-text">
+                  <span class="social-label">TikTok</span>
+                  <a href="https://www.tiktok.com/@md.rasel..1027?_r=1&_t=ZS-9BwkFkJrHDZ" target="_blank" class="link">@md.rasel..1027</a>
+                </div>
+              </div>
+
+              <a href="mailto:shakhawathossen1027@gmail.com" class="badge">Message Me</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td colspan="3" class="footer-bar">
+        &copy; 2026 Md. Sakhawat Hossain | All Rights Reserved | Designed with Passion
+      </td>
+    </tr>
+  </table>
+
+  <!-- Live Clock JavaScript -->
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const dateOptions = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+      document.getElementById('live-date').textContent = now.toLocaleDateString('en-US', dateOptions);
+
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      const strHours = String(hours).padStart(2, '0');
+
+      document.getElementById('live-clock').textContent = `${strHours}:${minutes}:${seconds} ${ampm}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>
